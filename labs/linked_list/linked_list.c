@@ -156,6 +156,17 @@ int insert(int key, int data) {
 	return -2;
 }
 
+void reverse_list() {
+	 node_s *cur = __head, *prev = NULL, *next;
+	 while(cur != NULL) {
+		next = cur->next_node; // save the next node
+		cur->next_node = prev;
+		prev = cur;
+		cur = next;
+	 }
+	 __head = prev;
+}
+
 int main() {
 
 	//init("Hello world");
@@ -179,5 +190,9 @@ int main() {
 
 	insert(3, 100);
 	traverse();
+
+	reverse_list();
+	traverse();
+	
 	return 0;
 }
